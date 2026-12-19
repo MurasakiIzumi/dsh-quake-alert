@@ -2,6 +2,13 @@
 
 本文件记录 dsh-quake-alert 的显著变更，格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.0.3] - 2026-12-19
+
+### Changed
+
+- 文档随 DSH 0.3.0 更新：`GUIDE.zh.md` / `GUIDE.md` 与 `TROUBLESHOOTING.zh.md` 注明三条本地路由（`/areas`、`/feed`、`/stream`）沿用宿主 WebServer 的默认认证策略，从 DSH 0.3.0 起要求登录态；在系统终端里直接 curl 会得到 401，这不是插件故障。
+- `TROUBLESHOOTING.zh.md` 第 1 节的结果对照表与附录补了 401 这一行（改看设置页「源状态」，或请用户在已登录页面同源 `fetch` 后贴回结果），并注明桌面端端口从当前 DSH 页面地址栏读取；「适用版本」更新为 1.0.3。
+
 ## [1.0.2] - 2026-10-24
 
 ### Fixed

@@ -33,13 +33,17 @@ matching, notifications and the history list.
 
 The Host half does three things:
 
-- Wires the `quake-alert` configuration into DSH's settings service. From 0.1.7 on (0.2.x included) the
-  settings form comes from the exported `Config` schema; up to 0.1.6 the plugin registered the namespace
-  itself.
+- Wires the `quake-alert` configuration into DSH's settings service. From 0.1.7 on (0.2.x and 0.3.x
+  included) the settings form comes from the exported `Config` schema; up to 0.1.6 the plugin registered
+  the namespace itself.
 - Serves the read-only tables at `/dsh-quake-alert/areas`: municipalities, river forecast areas,
   Chinese administrative divisions and the country / region list. City rows come in per-country chunks
   through `?country=XX`.
 - Polls the three sources listed below and exposes their increments at `/dsh-quake-alert/feed`.
+
+These three local routes (`/areas`, `/feed`, `/stream`) follow the Host's WebServer default authentication
+policy. Since DSH 0.3.0 that default is "authentication required": they are called same-origin from the
+signed-in DSH page, and a bare local request without a login session gets 401.
 
 ### The two realtime links
 

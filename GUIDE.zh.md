@@ -32,10 +32,13 @@ NOAA CAP ────────────┘   （全球：海啸）
 Host 半边负责三件事：
 
 - 把 `quake-alert` 这条配置接到宿主的 settings 服务上（0.1.7 起表单由插件导出的 `Config` schema 派生，
-  0.2.x 沿用这条路径；0.1.6 及以前由插件自己注册 namespace）。
+  0.2.x、0.3.x 沿用这条路径；0.1.6 及以前由插件自己注册 namespace）。
 - 以只读路由 `/dsh-quake-alert/areas` 提供市区町村表、河川予報区域表、中国行政区划表与国家 / 地区清单。
   城市本体按 `?country=XX` 分包另取。
 - 为三个轮询源拉取 feed，把增量放在 `/dsh-quake-alert/feed` 上。
+
+这三条本地路由（`/areas`、`/feed`、`/stream`）沿用宿主 WebServer 的默认认证策略。从 DSH 0.3.0 起该
+默认值是「必须登录」：路由只在已登录的 DSH 页面里被同源调用，未带登录态的本地请求返回 401。
 
 ### 两条实时链路
 
